@@ -31,3 +31,4 @@ Thumbs.db
 *.sqlite3
 tproxy.yaml
 tproxy.json
+results/
