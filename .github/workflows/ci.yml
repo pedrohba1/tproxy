@@ -13,6 +13,11 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+  actions: read
+  checks: write
+
 jobs:
   unit-tests:
     name: Unit Tests
@@ -44,11 +49,13 @@ jobs:
           --cov-report=html:results/htmlcov
           -v
 
-      - name: Annotate test failures
+      - name: Test Report
         if: always()
-        uses: ymyzk/pytest-github-actions-annotate-failures@v1
+        uses: dorny/test-reporter@v1
         with:
-          test-report-path: results/unit-tests.xml
+          name: Unit Tests Results
+          path: results/unit-tests.xml
+          reporter: java-junit
 
       - name: Upload test results
         if: always()
@@ -95,11 +102,13 @@ jobs:
           --junitxml=results/e2e-tests.xml
           -v
 
-      - name: Annotate test failures
+      - name: Test Report
         if: always()
-        uses: ymyzk/pytest-github-actions-annotate-failures@v1
+        uses: dorny/test-reporter@v1
         with:
-          test-report-path: results/e2e-tests.xml
+          name: E2E Tests Results
+          path: results/e2e-tests.xml
+          reporter: java-junit
 
       - name: Upload E2E test results
         if: always()
