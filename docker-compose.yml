@@ -1,0 +1,11 @@
+services:
+  tproxy:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./tproxy.yaml:/etc/tproxy/config.yaml:ro
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
